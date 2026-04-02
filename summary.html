@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Summary Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f9fc;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #4e73df;
+            color: white;
+            flex: 1;
+            margin: 0 10px;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .profit {
+            color: #1cc88a;
+            font-weight: bold;
+        }
+
+        .loss {
+            color: #e74a3b;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        table th {
+            background: #4e73df;
+            color: white;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        a.button {
+            display: inline-block;
+            padding: 10px 15px;
+            background: #4e73df;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        a.button:hover {
+            background: #2e59d9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="topbar">
+        <h2>Summary Report</h2>
+        <div>{{ current_date }}</div>
+    </div>
+
+    <a href="{{ url_for('dashboard') }}" class="button">Back to Dashboard</a>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Total Investment</h3>
+            <p>₹ {{ total_investment }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Current Value</h3>
+            <p>₹ {{ current_value }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Profit / Loss</h3>
+            <p class="{{ 'profit' if profit_percent >= 0 else 'loss' }}">
+                {{ profit_percent }}%
+            </p>
+        </div>
+    </div>
+
+<h3>Best and Worst Performing Coins</h3>
+<table>
+    <tr>
+        <th>Coin</th>
+        <th>Current Value</th>
+        <th>Predicted Value</th>
+        <th>Performance (%)</th>
+        <th>Status</th>
+    </tr>
+    {% for coin, info in coin_performance.items() %}
+    <tr class="{{ 'profit' if info.performance >= 0 else 'loss' }}">
+        <td>{{ coin.capitalize() }}</td>
+        <td>₹ {{ info.current_value }}</td>
+        <td>₹ {{ info.predicted_value }}</td>
+        <td>{{ info.performance | round(2) }}%</td>
+        <td>
+            {% if loop.first %}
+                <span style="color: white; background: green; padding: 3px 6px; border-radius: 5px;">Best</span>
+            {% elif loop.last %}
+                <span style="color: white; background: red; padding: 3px 6px; border-radius: 5px;">Worst</span>
+            {% else %}
+                -
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</div>
+</body>
+</html>

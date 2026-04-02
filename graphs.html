@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interactive Market Graphs</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: Arial; background:#f8f9fc; padding:30px; }
+        .card {
+            background:white;
+            padding:20px;
+            margin-bottom:40px;
+            border-radius:10px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+        canvas { width:100% !important; height:400px !important; }
+    </style>
+</head>
+<body>
+
+<h2>90-Day Interactive Market Charts</h2>
+
+<div class="card">
+    <h3>Bitcoin</h3>
+    <canvas id="btcChart"></canvas>
+</div>
+
+<div class="card">
+    <h3>Ethereum</h3>
+    <canvas id="ethChart"></canvas>
+</div>
+
+<div class="card">
+    <h3>Ripple</h3>
+    <canvas id="xrpChart"></canvas>
+</div>
+
+<div class="card">
+    <h3>Litecoin</h3>
+    <canvas id="ltcChart"></canvas>
+</div>
+
+<script id="btc-data" type="application/json">
+{{ btc_dates | tojson | safe }}
+</script>
+
+<script id="btc-values" type="application/json">
+{{ btc_values | tojson | safe }}
+</script>
+
+<script id="eth-data" type="application/json">
+{{ eth_dates | tojson | safe }}
+</script>
+
+<script id="eth-values" type="application/json">
+{{ eth_values | tojson | safe }}
+</script>
+
+<script id="xrp-data" type="application/json">
+{{ xrp_dates | tojson | safe }}
+</script>
+
+<script id="xrp-values" type="application/json">
+{{ xrp_values | tojson | safe }}
+</script>
+
+<script id="ltc-data" type="application/json">
+{{ ltc_dates | tojson | safe }}
+</script>
+
+<script id="ltc-values" type="application/json">
+{{ ltc_values | tojson | safe }}
+</script>
+
+<script>
+const btcDates = JSON.parse(document.getElementById("btc-data").textContent);
+const btcValues = JSON.parse(document.getElementById("btc-values").textContent);
+
+const ethDates = JSON.parse(document.getElementById("eth-data").textContent);
+const ethValues = JSON.parse(document.getElementById("eth-values").textContent);
+
+const xrpDates = JSON.parse(document.getElementById("xrp-data").textContent);
+const xrpValues = JSON.parse(document.getElementById("xrp-values").textContent);
+
+const ltcDates = JSON.parse(document.getElementById("ltc-data").textContent);
+const ltcValues = JSON.parse(document.getElementById("ltc-values").textContent);
+
+function createChart(canvasId, labels, data, labelName) {
+    new Chart(document.getElementById(canvasId), {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: labelName,
+                data: data,
+                borderWidth: 2,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            interaction: {
+                mode: 'index',
+                intersect: false
+            }
+        }
+    });
+}
+
+createChart("btcChart", btcDates, btcValues, "Bitcoin Price (INR)");
+createChart("ethChart", ethDates, ethValues, "Ethereum Price (INR)");
+createChart("xrpChart", xrpDates, xrpValues, "Ripple Price (INR)");
+createChart("ltcChart", ltcDates, ltcValues, "Litecoin Price (INR)");
+</script>
+
+</body>
+</html>

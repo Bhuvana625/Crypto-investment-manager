@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Success</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #4e73df, #1cc88a);
+            margin: 0;
+            font-family: Arial;
+        }
+
+        .success-box {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            animation: pop 0.5s ease;
+        }
+
+        @keyframes pop {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .check {
+            font-size: 50px;
+            color: green;
+        }
+    </style>
+
+    <script>
+        setTimeout(function(){
+            window.location.href = "/dashboard";
+        }, 2000);
+    </script>
+</head>
+<body>
+
+    <div class="success-box">
+        <div class="check">✔</div>
+        <h2>Login Successful</h2>
+        <p>Redirecting to dashboard...</p>
+    </div>
+
+</body>
+</html>
